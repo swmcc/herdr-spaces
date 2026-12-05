@@ -1,6 +1,6 @@
 # 🏷️ herdr-space-icons
 
-**An icon beside every Space in the herdr sidebar, so I can find a project at a glance.**
+**An icon beside every Space in the herdr sidebar, a fuzzy finder to warp between them, and bookmarks for the ones I live in.**
 
 A [herdr](https://herdr.dev) plugin that puts a [Nerd Font](https://www.nerdfonts.com) icon
 in front of each Space's name. It works out what the project is from its files, and you
@@ -32,6 +32,7 @@ You need:
 - [herdr](https://herdr.dev) 0.9.1 or later, on macOS or Linux
 - a [Nerd Font](https://www.nerdfonts.com) (v3) in your terminal
 - [jq](https://jqlang.org)
+- [fzf](https://github.com/junegunn/fzf), for warp
 
 Install it from GitHub:
 
@@ -60,6 +61,34 @@ rows = [
 `$label` is the icon and the Space's name together. A plugin can't change your config, so
 this step is yours. Your Spaces will show the icons straight away; there's no need to restart
 herdr.
+
+## Warp and bookmarks
+
+Two popups for getting around your Spaces, as plugin actions you can bind to keys.
+
+- **Warp** (`Space icons: warp to a Space`) lists your Spaces, and only your Spaces, with
+  their icons and agent state. Type to filter by name, Enter to jump. It needs
+  [fzf](https://github.com/junegunn/fzf).
+- **Bookmarks** (`Space icons: bookmarks`). Press `ctrl-b` on a Space in warp to bookmark it,
+  up to nine; it shows a pin and its number there. Open the bookmarks and press the number to
+  jump. `x` and then a number removes one. Bookmarks are kept by Space name, so they survive
+  a restart.
+
+Bind them in `config.toml`:
+
+```toml
+[[keys.command]]
+key = "prefix+space"
+type = "plugin_action"
+command = "swmcc.space-icons.warp"
+description = "warp to a Space"
+
+[[keys.command]]
+key = "prefix+a"
+type = "plugin_action"
+command = "swmcc.space-icons.bookmarks"
+description = "jump to a bookmarked Space"
+```
 
 ## Your own icons
 

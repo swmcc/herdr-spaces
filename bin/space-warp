@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# space-warp: fuzzy-find a Space and jump to it. Spaces only, unlike herdr's goto
+# picker, which lists every pane. Opens as the plugin's "warp" pane.
+#
+# Shows each Space's icon and name, a pin and number on Spaces bookmarked with
+# bin/space-bookmarks, and the agent state. The
+# Space you're in is marked with ▸. ctrl-b bookmarks the highlighted Space, or
+# un-bookmarks it.
+set -u
+
+command -v fzf >/dev/null || { echo "space-warp: needs fzf (brew install fzf)"; sleep 3; exit 1; }
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+BOOKMARKS="$("$HERE/space-bookmarks" path)"
+
+# id <TAB> name <TAB> what fzf shows: "▸ PIN1 <icon> <name>  state". Columns are
+# padded with spaces, not tabs, so they stay close together.
+rows() {
+  herdr workspace list | jq -r --rawfile marks <(cat "$BOOKMARKS" 2>/dev/null) '
+    ($marks | split("\n") | map(select(length > 0))) as $m |
+    .result.workspaces | sort_by(.number)[] |
+    (.label as $l | $m | index($l)) as $i |
+    [ .workspace_id, .label,
+      ((if .focused then "▸" else " " end)
+       + (if $i == null then "   " else " 󰐃\($i + 1)" end)
+       + " " + (.tokens.label // .label)
+       + (if .agent_status == "unknown" then "" else "  · \(.agent_status)" end))
+    ] | @tsv'
+}
+
+if [ "${1:-}" = --rows ]; then rows; exit 0; fi
+
+pick=$(rows |
+  fzf --delimiter='\t' --with-nth=3 --reverse --no-info \
+      --prompt='warp ❯ ' --pointer='❯' --gutter=' ' \
+      --header='enter jump · ctrl-b bookmark · esc close' \
+      --bind "ctrl-b:execute-silent('$HERE/space-bookmarks' toggle {2})+reload('$HERE/space-warp' --rows)" |
+  cut -f1)
+
+[ -n "$pick" ] && herdr workspace focus "$pick" >/dev/null
+exit 0

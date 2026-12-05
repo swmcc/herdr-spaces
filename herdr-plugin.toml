@@ -2,7 +2,7 @@ id = "swmcc.space-icons"
 name = "Space icons"
 version = "0.1.0"
 min_herdr_version = "0.9.1"
-description = "An icon beside each Space in the sidebar, from the project type or your own list"
+description = "Icons beside your Spaces, a fuzzy finder to warp between them, and bookmarks"
 platforms = ["macos", "linux"]
 
 # Workspace metadata doesn't survive a server restart, so set it on startup and
@@ -38,3 +38,33 @@ placement = "popup"
 width = "70%"
 height = "70%"
 command = ["bin/space-icons", "edit"]
+
+# Warp: fuzzy-find a Space and jump to it.
+[[actions]]
+id = "warp"
+title = "Space icons: warp to a Space"
+contexts = ["global"]
+command = ["sh", "-c", "exec \"$HERDR_BIN_PATH\" plugin pane open --plugin swmcc.space-icons --entrypoint warp --focus"]
+
+[[panes]]
+id = "warp"
+title = "󱓞 warp"
+placement = "popup"
+width = "50%"
+height = "60%"
+command = ["bin/space-warp"]
+
+# Bookmarks: a number jumps to a bookmarked Space.
+[[actions]]
+id = "bookmarks"
+title = "Space icons: bookmarks"
+contexts = ["global"]
+command = ["sh", "-c", "exec \"$HERDR_BIN_PATH\" plugin pane open --plugin swmcc.space-icons --entrypoint bookmarks --focus"]
+
+[[panes]]
+id = "bookmarks"
+title = "󰐃 bookmarks"
+placement = "popup"
+width = 50
+height = 16
+command = ["bin/space-bookmarks"]
