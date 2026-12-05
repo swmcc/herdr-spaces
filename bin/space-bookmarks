@@ -10,7 +10,7 @@
 # Bookmarks are Space names, one per line, so they survive a herdr restart.
 set -u
 
-STATE="${HERDR_PLUGIN_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/herdr/plugins/swmcc.space-icons}"
+STATE="${HERDR_PLUGIN_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/herdr/plugins/swmcc.spaces}"
 FILE="$STATE/bookmarks"
 mkdir -p "$STATE"
 # Bookmarks made before these lived in the plugin.

@@ -5,10 +5,10 @@ link:
 	herdr plugin link "$(CURDIR)"
 
 unlink:
-	herdr plugin unlink swmcc.space-icons
+	herdr plugin unlink swmcc.spaces
 
 refresh:
-	herdr plugin action invoke swmcc.space-icons.refresh
+	herdr plugin action invoke swmcc.spaces.refresh
 
 lint:
 	shellcheck bin/*

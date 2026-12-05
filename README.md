@@ -1,4 +1,4 @@
-# 🏷️ herdr-space-icons
+# 🏷️ herdr-spaces
 
 **An icon beside every Space in the herdr sidebar, a fuzzy finder to warp between them, and bookmarks for the ones I live in.**
 
@@ -37,14 +37,14 @@ You need:
 Install it from GitHub:
 
 ```sh
-herdr plugin install swmcc/herdr-space-icons
+herdr plugin install swmcc/herdr-spaces
 ```
 
 or link a checkout:
 
 ```sh
-git clone https://github.com/swmcc/herdr-space-icons ~/Code/herdr-space-icons
-cd ~/Code/herdr-space-icons && make link
+git clone https://github.com/swmcc/herdr-spaces ~/Code/herdr-spaces
+cd ~/Code/herdr-spaces && make link
 ```
 
 Then tell the sidebar to show the icon. Add this to `~/.config/herdr/config.toml` and run
@@ -66,10 +66,10 @@ herdr.
 
 Two popups for getting around your Spaces, as plugin actions you can bind to keys.
 
-- **Warp** (`Space icons: warp to a Space`) lists your Spaces, and only your Spaces, with
+- **Warp** (`Spaces: warp to a Space`) lists your Spaces, and only your Spaces, with
   their icons and agent state. Type to filter by name, Enter to jump. It needs
   [fzf](https://github.com/junegunn/fzf).
-- **Bookmarks** (`Space icons: bookmarks`). Press `ctrl-b` on a Space in warp to bookmark it,
+- **Bookmarks** (`Spaces: bookmarks`). Press `ctrl-b` on a Space in warp to bookmark it,
   up to nine; it shows a pin and its number there. Open the bookmarks and press the number to
   jump. `x` and then a number removes one. Bookmarks are kept by Space name, so they survive
   a restart.
@@ -80,21 +80,21 @@ Bind them in `config.toml`:
 [[keys.command]]
 key = "prefix+space"
 type = "plugin_action"
-command = "swmcc.space-icons.warp"
+command = "swmcc.spaces.warp"
 description = "warp to a Space"
 
 [[keys.command]]
 key = "prefix+a"
 type = "plugin_action"
-command = "swmcc.space-icons.bookmarks"
+command = "swmcc.spaces.bookmarks"
 description = "jump to a bookmarked Space"
 ```
 
 ## Your own icons
 
-Run the **Space icons: edit my icons** action. It opens `icons.conf` in `$EDITOR` in a popup,
+Run the **Spaces: edit my icons** action. It opens `icons.conf` in `$EDITOR` in a popup,
 starting from [`icons.example.conf`](icons.example.conf), and sets the icons when you close it.
-The file lives in the plugin's config directory (`herdr plugin config-dir swmcc.space-icons`).
+The file lives in the plugin's config directory (`herdr plugin config-dir swmcc.spaces`).
 
 One `<glob> <icon>` per line, matched against the Space's directory name and then its label.
 The first line that matches wins; anything after the icon is ignored, so you can leave a note:
@@ -106,7 +106,7 @@ herdr-*       󰚥   # all my herdr plugins
 ```
 
 Find icons on the [Nerd Fonts cheat sheet](https://www.nerdfonts.com/cheat-sheet) and paste
-the icon itself. If you edit the file some other way, run **Space icons: refresh** after.
+the icon itself. If you edit the file some other way, run **Spaces: refresh icons** after.
 
 ## How it works
 

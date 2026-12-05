@@ -12,7 +12,7 @@ set -u
 
 HERDR="${HERDR_BIN_PATH:-herdr}"
 ROOT="${HERDR_PLUGIN_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
-CONFIG_DIR="${HERDR_PLUGIN_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/herdr/plugins/config/swmcc.space-icons}"
+CONFIG_DIR="${HERDR_PLUGIN_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/herdr/plugins/config/swmcc.spaces}"
 CONF="$CONFIG_DIR/icons.conf"
 
 if [ "${1:-}" = edit ]; then
@@ -64,6 +64,6 @@ from_files() {
     dir=$("$HERDR" pane list --workspace "$ws" 2>/dev/null |
       jq -r --arg w "$ws" '[.result.panes[] | select(.workspace_id == $w) | .cwd] | first // ""')
     icon=$(from_conf "$(basename "$dir")" "$label") || icon=$(from_files "$dir")
-    "$HERDR" workspace report-metadata "$ws" --source swmcc.space-icons \
+    "$HERDR" workspace report-metadata "$ws" --source swmcc.spaces \
       --token "label=$icon $label" >/dev/null
   done

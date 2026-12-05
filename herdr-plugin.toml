@@ -1,5 +1,5 @@
-id = "swmcc.space-icons"
-name = "Space icons"
+id = "swmcc.spaces"
+name = "Spaces"
 version = "0.1.0"
 min_herdr_version = "0.9.1"
 description = "Icons beside your Spaces, a fuzzy finder to warp between them, and bookmarks"
@@ -20,20 +20,20 @@ command = ["bin/space-icons"]
 
 [[actions]]
 id = "refresh"
-title = "Space icons: refresh"
+title = "Spaces: refresh icons"
 contexts = ["global"]
 command = ["bin/space-icons"]
 
 [[actions]]
 id = "edit"
-title = "Space icons: edit my icons"
+title = "Spaces: edit my icons"
 contexts = ["global"]
-command = ["sh", "-c", "exec \"$HERDR_BIN_PATH\" plugin pane open --plugin swmcc.space-icons --entrypoint edit --focus"]
+command = ["sh", "-c", "exec \"$HERDR_BIN_PATH\" plugin pane open --plugin swmcc.spaces --entrypoint edit --focus"]
 
 # The editor for icons.conf, in a popup; the icons refresh when it closes.
 [[panes]]
 id = "edit"
-title = "Space icons"
+title = "󰭎 icons"
 placement = "popup"
 width = "70%"
 height = "70%"
@@ -42,9 +42,9 @@ command = ["bin/space-icons", "edit"]
 # Warp: fuzzy-find a Space and jump to it.
 [[actions]]
 id = "warp"
-title = "Space icons: warp to a Space"
+title = "Spaces: warp to a Space"
 contexts = ["global"]
-command = ["sh", "-c", "exec \"$HERDR_BIN_PATH\" plugin pane open --plugin swmcc.space-icons --entrypoint warp --focus"]
+command = ["sh", "-c", "exec \"$HERDR_BIN_PATH\" plugin pane open --plugin swmcc.spaces --entrypoint warp --focus"]
 
 [[panes]]
 id = "warp"
@@ -57,9 +57,9 @@ command = ["bin/space-warp"]
 # Bookmarks: a number jumps to a bookmarked Space.
 [[actions]]
 id = "bookmarks"
-title = "Space icons: bookmarks"
+title = "Spaces: bookmarks"
 contexts = ["global"]
-command = ["sh", "-c", "exec \"$HERDR_BIN_PATH\" plugin pane open --plugin swmcc.space-icons --entrypoint bookmarks --focus"]
+command = ["sh", "-c", "exec \"$HERDR_BIN_PATH\" plugin pane open --plugin swmcc.spaces --entrypoint bookmarks --focus"]
 
 [[panes]]
 id = "bookmarks"
