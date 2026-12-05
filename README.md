@@ -6,29 +6,24 @@ A [herdr](https://herdr.dev) plugin that puts a [Nerd Font](https://www.nerdfont
 in front of each Space's name. It works out what the project is from its files, and you
 can pick your own icon for any Space you like.
 
-```text
-● 󰋜 swm.cc
-  main
-○ 󰟴 whatisonthe.tv
-  main · ↑2
-●  Search for a Property
-  feature/agentic-search
-○ 󰃀 BMK
-  main
-```
+<img src="docs/spaces.png" alt="The herdr sidebar with an icon beside each Space: a house for swm.cc, a TV for whatisonthe.tv, a gem for a Rails app, a flower, a knife and fork, a person, a bookmark and a notebook" width="320">
 
 ## What you get
 
-- **An icon from the project itself.** Ruby , Elixir , Go , Rust , Python ,
-  PHP , Java , Swift , TypeScript 󰛦, Node , Zig , .NET  and Obsidian
-  vaults 󰠮, picked from files like `Gemfile`, `go.mod` and `package.json`. Anything else gets a
-  folder 󰉋.
+- **An icon from the project itself.** Ruby, Elixir, Go, Rust, Python, PHP, Java, Swift,
+  TypeScript, Node, Zig, .NET and Obsidian vaults, picked from files like `Gemfile`, `go.mod`
+  and `package.json`. Anything else gets a folder.
 - **Your own icons where you want them.** One line per Space in `icons.conf`, with globs, so
   `herdr-*` can cover all your plugins at once.
 - **Survives restarts.** herdr forgets display metadata when its server restarts. The plugin
   sets the icons again on startup, and whenever a Space is created or renamed.
 - **Names stay yours.** Icons are display-only metadata. Your Space names, and anything that
   scripts against them, are untouched.
+
+The icons sit in herdr's own sidebar, above your agents, and keep the branch line under each
+Space:
+
+<img src="docs/herdr.png" alt="A herdr window: the Spaces sidebar with icons on the left, the terminal panes blurred out on the right">
 
 ## Install
 
