@@ -1,0 +1,69 @@
+#!/bin/sh
+# space-icons: give every herdr Space a Nerd Font icon in the sidebar.
+#
+# Reports a $label token ("<icon> <name>") on each workspace. The icon comes from
+# icons.conf in the plugin's config dir if a line matches, otherwise from the
+# files in the Space's directory. Show it with ui.sidebar.spaces.rows (README).
+#
+#   space-icons          set the icons on every Space
+#   space-icons edit     edit icons.conf in $EDITOR (made from the example if
+#                        missing), then set the icons
+set -u
+
+HERDR="${HERDR_BIN_PATH:-herdr}"
+ROOT="${HERDR_PLUGIN_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
+CONFIG_DIR="${HERDR_PLUGIN_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/herdr/plugins/config/swmcc.space-icons}"
+CONF="$CONFIG_DIR/icons.conf"
+
+if [ "${1:-}" = edit ]; then
+  mkdir -p "$CONFIG_DIR"
+  [ -e "$CONF" ] || cp "$ROOT/icons.example.conf" "$CONF"
+  "${EDITOR:-vi}" "$CONF"
+fi
+
+command -v jq >/dev/null || { echo "space-icons: needs jq" >&2; exit 1; }
+
+# Your own icons: "<glob> <icon>" per line, matched against the Space's directory
+# name and then its label. First match wins.
+from_conf() {
+  [ -r "$CONF" ] || return 1
+  while read -r pat icon _; do
+    case "$pat" in ''|'#'*) continue ;; esac
+    for name in "$1" "$2"; do
+      # shellcheck disable=SC2254 # $pat is meant to be a glob
+      case "$name" in $pat) echo "$icon"; return 0 ;; esac
+    done
+  done < "$CONF"
+  return 1
+}
+
+# Otherwise, what the project is made of.
+from_files() {
+  d="$1"
+  has() { for f in "$@"; do [ -e "$d/$f" ] && return 0; done; return 1; }
+  if   has mix.exs; then echo ""
+  elif has Gemfile; then echo ""
+  elif has Cargo.toml; then echo ""
+  elif has go.mod; then echo ""
+  elif has pyproject.toml requirements.txt setup.py Pipfile; then echo ""
+  elif has composer.json; then echo ""
+  elif has pom.xml build.gradle build.gradle.kts; then echo ""
+  elif has Package.swift; then echo ""
+  elif has deno.json deno.jsonc tsconfig.json; then echo "󰛦"
+  elif has package.json; then echo ""
+  elif has build.zig; then echo ""
+  elif ls "$d"/*.sln "$d"/*.csproj >/dev/null 2>&1; then echo ""
+  elif has .obsidian; then echo "󰠮"
+  else echo "󰉋"
+  fi
+}
+
+"$HERDR" workspace list | jq -r '.result.workspaces[] | [.workspace_id, .label] | @tsv' |
+  while IFS="$(printf '\t')" read -r ws label; do
+    # The Space's directory is where its first pane is.
+    dir=$("$HERDR" pane list --workspace "$ws" 2>/dev/null |
+      jq -r --arg w "$ws" '[.result.panes[] | select(.workspace_id == $w) | .cwd] | first // ""')
+    icon=$(from_conf "$(basename "$dir")" "$label") || icon=$(from_files "$dir")
+    "$HERDR" workspace report-metadata "$ws" --source swmcc.space-icons \
+      --token "label=$icon $label" >/dev/null
+  done

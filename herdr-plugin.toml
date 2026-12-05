@@ -1,0 +1,40 @@
+id = "swmcc.space-icons"
+name = "Space icons"
+version = "0.1.0"
+min_herdr_version = "0.9.1"
+description = "An icon beside each Space in the sidebar, from the project type or your own list"
+platforms = ["macos", "linux"]
+
+# Workspace metadata doesn't survive a server restart, so set it on startup and
+# again whenever a Space appears or is renamed.
+[[startup]]
+command = ["bin/space-icons"]
+
+[[events]]
+on = "workspace.created"
+command = ["bin/space-icons"]
+
+[[events]]
+on = "workspace.renamed"
+command = ["bin/space-icons"]
+
+[[actions]]
+id = "refresh"
+title = "Space icons: refresh"
+contexts = ["global"]
+command = ["bin/space-icons"]
+
+[[actions]]
+id = "edit"
+title = "Space icons: edit my icons"
+contexts = ["global"]
+command = ["sh", "-c", "exec \"$HERDR_BIN_PATH\" plugin pane open --plugin swmcc.space-icons --entrypoint edit --focus"]
+
+# The editor for icons.conf, in a popup; the icons refresh when it closes.
+[[panes]]
+id = "edit"
+title = "Space icons"
+placement = "popup"
+width = "70%"
+height = "70%"
+command = ["bin/space-icons", "edit"]
