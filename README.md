@@ -2,11 +2,12 @@
 
 **An icon beside every Space in the herdr sidebar, a fuzzy finder to warp between them, and bookmarks for the ones I live in.**
 
-A [herdr](https://herdr.dev) plugin that puts a [Nerd Font](https://www.nerdfonts.com) icon
-in front of each Space's name. It works out what the project is from its files, and you
-can pick your own icon for any Space you like.
+A [herdr](https://herdr.dev) plugin for getting around your Spaces. It puts a
+[Nerd Font](https://www.nerdfonts.com) icon in front of each Space's name, picked from the
+project's files or by you. **Warp** finds a Space by name and jumps to it, and **bookmarks**
+put your favourite Spaces two keys away.
 
-<img src="docs/spaces.png" alt="The herdr sidebar with an icon beside each Space: a house for swm.cc, a TV for whatisonthe.tv, a gem for a Rails app, a flower, a knife and fork, a person, a bookmark and a notebook" width="320">
+<img src="docs/demo.gif" alt="Demo: the sidebar shows an icon for each Space; warp finds Pulse API by typing pul; ctrl-b bookmarks Acme Shop and Notes; prefix+a then a number jumps between them">
 
 ## What you get
 
@@ -17,13 +18,16 @@ can pick your own icon for any Space you like.
   `herdr-*` can cover all your plugins at once.
 - **Survives restarts.** herdr forgets display metadata when its server restarts. The plugin
   sets the icons again on startup, and whenever a Space is created or renamed.
+- **Warp to any Space.** A fuzzy finder over your Spaces, and only your Spaces: no rows for
+  every shell pane.
+- **Bookmarks, Harpoon-style.** `ctrl-b` in warp bookmarks a Space, up to nine. Then the
+  bookmarks popup and a number take you straight there.
 - **Names stay yours.** Icons are display-only metadata. Your Space names, and anything that
   scripts against them, are untouched.
 
-The icons sit in herdr's own sidebar, above your agents, and keep the branch line under each
-Space:
+In a real sidebar, with icons picked by hand:
 
-<img src="docs/herdr.png" alt="A herdr window: the Spaces sidebar with icons on the left, the terminal panes blurred out on the right">
+<img src="docs/spaces.png" alt="The herdr sidebar with an icon beside each Space: a house for swm.cc, a TV for whatisonthe.tv, a gem for a Rails app, a flower, a knife and fork, a person, a bookmark and a notebook" width="300">
 
 ## Install
 

@@ -50,8 +50,8 @@ command = ["sh", "-c", "exec \"$HERDR_BIN_PATH\" plugin pane open --plugin swmcc
 id = "warp"
 title = "󱓞 warp"
 placement = "popup"
-width = "50%"
-height = "60%"
+width = 64
+height = 20
 command = ["bin/space-warp"]
 
 # Bookmarks: a number jumps to a bookmarked Space.

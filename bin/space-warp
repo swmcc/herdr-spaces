@@ -33,7 +33,7 @@ if [ "${1:-}" = --rows ]; then rows; exit 0; fi
 pick=$(rows |
   fzf --delimiter='\t' --with-nth=3 --reverse --no-info \
       --prompt='warp ❯ ' --pointer='❯' --gutter=' ' \
-      --header='enter jump · ctrl-b bookmark · esc close' \
+      --header='⏎ jump · ctrl-b bookmark · esc close' \
       --bind "ctrl-b:execute-silent('$HERE/space-bookmarks' toggle {2})+reload('$HERE/space-warp' --rows)" |
   cut -f1)
 
